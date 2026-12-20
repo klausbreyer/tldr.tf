@@ -34,7 +34,7 @@ by every reader, so the same address costs one request a day.
 | --- | --- | --- |
 | `OPENROUTER_API_KEY` | yes | OpenRouter key. Dev reads it from the main checkout's `.env`. |
 | `PORT` | no | HTTP port, default 4000 |
-| `DATABASE_URL` | prod | Postgres for the cache, `ecto://USER:PASS@HOST/DATABASE`. Add `?ssl=true` for TLS. Dev and test ignore it. |
+| `DATABASE_URL` | prod | Postgres for the cache, `ecto://USER:PASS@HOST/DATABASE`. Prod always uses TLS with certificate checks (Hetzner CA in `priv/certs`). Dev and test ignore it. |
 | `SECRET_KEY_BASE` | prod | `mix phx.gen.secret` |
 | `PHX_HOST` | prod | Public host name |
 | `CHROME_EXTENSION_ID` | no | Allow this Chrome extension to embed tldr. No external embedding by default. |

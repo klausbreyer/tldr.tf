@@ -72,13 +72,13 @@ if config_env() == :prod do
          System.get_env("OPENROUTER_API_KEY") ||
            raise("environment variable OPENROUTER_API_KEY is missing.")
 
-  # The cache (`Tldr.Cache`). `?ssl=true` at the end turns on TLS with
-  # certificate checks.
-  config :tldr, Tldr.Repo,
-    url:
-      System.get_env("DATABASE_URL") ||
-        raise("environment variable DATABASE_URL is missing."),
-    pool_size: 5
+  # The cache (`Tldr.Cache`). Always TLS with certificate and host name
+  # checks, whatever the URL says (`Tldr.Repo.production_config/1`).
+  database_url =
+    System.get_env("DATABASE_URL") ||
+      raise("environment variable DATABASE_URL is missing.")
+
+  config :tldr, Tldr.Repo, [pool_size: 5] ++ Tldr.Repo.production_config(database_url)
 
   host = System.get_env("PHX_HOST") || "example.com"
 
