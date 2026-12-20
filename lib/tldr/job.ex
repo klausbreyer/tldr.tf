@@ -7,7 +7,7 @@ defmodule Tldr.Job do
   summary in `Tldr.Cache`. When the page comes back it asks again and finds
   the summary there, or joins the running job. There is one job per address
   and language, so readers who ask at the same time share it
-  (`docs/decisions/013`).
+  (`docs/adr/013`).
   """
 
   use GenServer, restart: :temporary

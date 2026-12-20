@@ -6,11 +6,11 @@ defmodule TldrWeb.SummaryLive do
   becomes a list, newest first. Every address runs in its own async task,
   so several run at once. The list lives in this process only, but its
   addresses go into the address bar (`/<address><address>`). Opening that
-  address, or reloading it, summarizes them again (`docs/decisions/011`).
+  address, or reloading it, summarizes them again (`docs/adr/011`).
 
   The summaries run as `Tldr.Job`s, so they go on when the page is gone.
   A summary from the last day comes from `Tldr.Cache`, with the time it was
-  saved (`docs/decisions/013`). After a switch of the language, a summary
+  saved (`docs/adr/013`). After a switch of the language, a summary
   in the other language offers to summarize itself again. The connect
   param `offset`, the browser's time zone in minutes east of UTC, sets the
   clock of that time.
@@ -490,7 +490,7 @@ defmodule TldrWeb.SummaryLive do
   defp waiting_word(:youtube), do: :waiting_video
   defp waiting_word(:web), do: :waiting_page
 
-  # The address of a summary on tldr.tf (`docs/decisions/011`).
+  # The address of a summary on tldr.tf (`docs/adr/011`).
   defp share_url(address), do: url(~p"/") <> address
 
   defp source_name(%{kind: :youtube}), do: "YouTube"

@@ -1,7 +1,7 @@
 defmodule Tldr.Cache do
   @moduledoc """
   Finished summaries, shared by every reader for a day
-  (`docs/decisions/013`).
+  (`docs/adr/013`).
 
   One row per address and language, without anything about who asked. A
   database that fails is a miss: the summary then runs as if nothing was
