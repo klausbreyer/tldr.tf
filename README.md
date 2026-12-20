@@ -124,7 +124,7 @@ records why cheaper Flash Lite models did not replace the default.
 
 ## Architecture
 
-See `AGENTS.md` for how it works and `docs/decisions/` for why.
+See `AGENTS.md` for how it works and `docs/adr/` for why.
 
 ## License
 

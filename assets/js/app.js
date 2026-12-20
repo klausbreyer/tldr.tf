@@ -28,7 +28,7 @@ import topbar from "../vendor/topbar"
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const embedded = window.self !== window.top
 
-// The server keeps the summaries now (docs/decisions/013). This deletes
+// The server keeps the summaries now (docs/adr/013). This deletes
 // what earlier versions kept in the browser and in the tab.
 try {
   localStorage.removeItem("tldr_kept")
@@ -84,7 +84,7 @@ liveSocket.connect()
 // open, so Phoenix notices only at its next heartbeat, up to a minute later,
 // and a summary that finished meanwhile never shows. So on return we ping,
 // and without an answer in time we connect again. The new page process gets
-// the summary from its job or the cache (docs/decisions/013).
+// the summary from its job or the cache (docs/adr/013).
 const pingTimeoutMs = 1500
 let checking = false
 
