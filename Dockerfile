@@ -94,6 +94,12 @@ RUN chown nobody /app
 # set runner ENV
 ENV MIX_ENV="prod"
 
+# Save memory: idle use drops from about 181 MB to 105 MB. Interactive mode
+# loads a module on its first use instead of all at boot. One scheduler of each
+# kind is enough, because tldr mostly waits for the network.
+ENV RELEASE_MODE="interactive"
+ENV ERL_FLAGS="+S 1:1 +SDcpu 1:1 +SDio 1"
+
 # Only copy the final release from the build stage
 COPY --from=builder --chown=nobody:root /app/_build/${MIX_ENV}/rel/tldr ./
 
