@@ -40,7 +40,7 @@ defmodule Tldr.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:phoenix, "~> 1.8.17"},
+      {:phoenix, "~> 1.8.19"},
       {:phoenix_html, "~> 4.1"},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
       {:phoenix_live_view, "~> 1.2.0"},
@@ -56,7 +56,7 @@ defmodule Tldr.MixProject do
        depth: 1},
       {:daisyui,
        github: "saadeghi/daisyui",
-       tag: "v5.8.2",
+       tag: "v5.8.3",
        sparse: "packages/bundle",
        app: false,
        compile: false,
